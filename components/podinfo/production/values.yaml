@@ -1,0 +1,12 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: podinfo
+  namespace: podinfo
+spec:
+  values:
+    replicaCount: 2
+    logLevel: info
+    ui:
+      message: "Hello from Production!"
+      color: "#66bb6a"
