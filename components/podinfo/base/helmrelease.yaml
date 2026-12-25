@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: podinfo
-      version: "7.0.0" # {"$imagepolicy": "apps-update:podinfo:tag"}
+      version: "7.1.0" # {"$imagepolicy": "apps-update:podinfo:tag"}
       sourceRef:
         kind: HelmRepository
         name: podinfo
