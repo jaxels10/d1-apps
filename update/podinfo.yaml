@@ -1,0 +1,22 @@
+# Chart versions are published as tags of the podinfo OCI chart.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: podinfo
+  namespace: apps-update
+spec:
+  image: ghcr.io/stefanprodan/charts/podinfo
+  interval: 1h
+---
+# New major versions stay a manual decision.
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: podinfo
+  namespace: apps-update
+spec:
+  imageRepositoryRef:
+    name: podinfo
+  policy:
+    semver:
+      range: 7.x
